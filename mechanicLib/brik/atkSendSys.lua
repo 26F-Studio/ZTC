@@ -64,6 +64,12 @@ function atkSendSys.modern_init(P)
     P.settings.combo_sound=true
 end
 
+-- 1~3 attack 0~2, charge-6
+-- 4+ attack 4+, charge+1
+-- T-Spin attack=line*2, charge+1, (WIP: Both 3-corner or immobile count as T-Spin)
+-- Combo attack 0,0,1,1,1,2,2,2,3+
+-- Charge give 0.25*CHG (round+) more attack, up to 2 for T-Spin, 4 for Techrash(+), [Discharged count]/2 (round-) otherwise
+-- All clear: attack = max(attack, 10)
 function atkSendSys.modern_calc(P)
     local A=P.modeData.atkSys
     local atk
@@ -177,6 +183,12 @@ function atkSendSys.nextgen_init(P)
     P.settings.combo_sound=true
 end
 
+-- 1~3 attack 0~2, 4+ attack 4+
+-- Continous 4+ get frenzy bonus (+1 attack)
+-- Combo attack 0,0,1,1,1,2,2,2,3+
+-- All(Half) clear: 8 (4)
+-- All and only `immobile` placement are spin, attack=line*2
+-- TODO: long-term charging for spin
 function atkSendSys.nextgen_calc(P)
     local A=P.modeData.atkSys
     local text=''
