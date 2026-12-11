@@ -109,7 +109,6 @@
 ---@field gameTime number
 
 ---@class Techmino.BrikClearHis
----@field combo number
 ---@field line number
 ---@field linePos number[]
 ---@field time number
@@ -123,7 +122,6 @@
 ---@field immobile? boolean
 ---@field corners? boolean
 ---@field clear? number[]
----@field combo? number
 
 
 

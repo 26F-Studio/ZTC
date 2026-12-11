@@ -58,10 +58,10 @@ end
 
 function atkSendSys.modern_init(P)
     local A=P.modeData.atkSys
+    A.combo=0
     A.charge=0
     P.settings.spin_immobile=true
     P.settings.spin_corners=3
-    P.settings.combo_sound=true
 end
 
 -- 1~3 attack 0~2, charge-6
@@ -74,9 +74,11 @@ function atkSendSys.modern_calc(P)
     local A=P.modeData.atkSys
     local atk
     local M=P.lastMovement
+    A.combo=M.clear and A.combo+1 or 0
+    if A.combo>0 then P:playSound('combo',A.combo) end
     local tspin=P.hand.name=='T' and M.action=='rotate' and (M.corners or M.immobile)
     if M.clear then
-        local lines,combo=#M.clear,M.combo
+        local lines=#M.clear
 
         local oldCharge=A.charge or 0
         local newCharge=
@@ -109,8 +111,8 @@ function atkSendSys.modern_calc(P)
                 power=max(power,10)
             end
 
-            time=time+P.combo*100
-            power=power+min(floor(P.combo/3),3)
+            time=time+A.combo*100
+            power=power+min(floor(A.combo/3),3)
 
             if power>0 then
                 atk={
@@ -157,15 +159,15 @@ function atkSendSys.modern_calc(P)
                 }
             end
 
-            if combo>1 then
+            if A.combo>1 then
                 P.texts:add{
                     text=
-                        combo<11 and Text.combo_small:repD(combo-1) or
-                        combo<21 and Text.combo_large:repD(combo-1) or
+                        A.combo<11 and Text.combo_small:repD(A.combo-1) or
+                        A.combo<21 and Text.combo_large:repD(A.combo-1) or
                         Text.mega_combo,
-                    a=.7-.3/(2+combo),
+                    a=.7-.3/(2+A.combo),
                     y=60,
-                    fontSize=15+min(combo,15)*5,
+                    fontSize=15+min(A.combo,15)*5,
                 }
             end
         end
@@ -178,9 +180,9 @@ end
 
 function atkSendSys.nextgen_init(P)
     local A=P.modeData.atkSys
+    A.combo=0
     A.charge=0
     P.settings.spin_immobile=true
-    P.settings.combo_sound=true
 end
 
 -- 1~3 attack 0~2, 4+ attack 4+
@@ -193,14 +195,16 @@ function atkSendSys.nextgen_calc(P)
     local A=P.modeData.atkSys
     local text=''
     local M=P.lastMovement
+    A.combo=M.clear and A.combo+1 or 0
+    if A.combo>0 then P:playSound('combo',A.combo) end
     local spin=M.action=='rotate' and (M.corners or M.immobile)
     local atk
     if M.clear then
-        local lines,combo=#M.clear,M.combo
+        local lines=#M.clear
         local textDuration=lines/3
 
         local multi
-        if lines>=4 and combo>1 then
+        if lines>=4 and A.combo>1 then
             local lastClear=P.clearHistory[#P.clearHistory-1]
             if lastClear and lines==lastClear.line then
                 multi=true
@@ -228,15 +232,15 @@ function atkSendSys.nextgen_calc(P)
             duration=textDuration,
         }
 
-        if combo>1 then
+        if A.combo>1 then
             P.texts:add{
                 text=
-                    combo<11 and Text.combo_small:repD(combo-1) or
-                    combo<21 and Text.combo_large:repD(combo-1) or
+                    A.combo<11 and Text.combo_small:repD(A.combo-1) or
+                    A.combo<21 and Text.combo_large:repD(A.combo-1) or
                     Text.mega_combo,
-                a=.7-.3/(2+combo),
+                a=.7-.3/(2+A.combo),
                 y=60,
-                fontSize=15+min(combo,15)*5,
+                fontSize=15+min(A.combo,15)*5,
             }
         end
 
@@ -278,7 +282,7 @@ function atkSendSys.nextgen_calc(P)
             pwr=pwr+4
         end
 
-        pwr=pwr+min(floor(P.combo/3),3)
+        pwr=pwr+min(floor(A.combo/3),3)
 
         if pwr>0 then
             atk={

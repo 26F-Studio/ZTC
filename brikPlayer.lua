@@ -1003,7 +1003,6 @@ function BP:doClear(fullLines)
     GAME.mechLib.brik.clearRule[self.settings.clearRule].clear(self,fullLines)
     local n=#fullLines
     local his={
-        combo=self.combo,
         line=n,
         linePos=fullLines,
         time=self.time,
@@ -1074,12 +1073,7 @@ function BP:brikDropped() -- Drop & lock brik, and trigger a lot of things
     -- Clear
     local fullLines=GAME.mechLib.brik.clearRule[SET.clearRule].getFill(self)
     if fullLines then
-        self.combo=self.combo+1
-        if self.settings.combo_sound then
-            self:playSound('combo',self.combo)
-        end
         self.lastMovement.clear=fullLines
-        self.lastMovement.combo=self.combo
 
         self:triggerEvent('beforeClear',fullLines)
 
@@ -1088,8 +1082,6 @@ function BP:brikDropped() -- Drop & lock brik, and trigger a lot of things
         self:triggerEvent('afterClear',self.clearHistory[#self.clearHistory])
 
         if self.finished then return end
-    else
-        self.combo=0
     end
 
     -- Attack system
@@ -1863,7 +1855,6 @@ local baseEnv={
     rotSys='TRS',             ---@type Techmino.Mech.Brik.RotationSysName
     spin_immobile=false,      ---@type boolean
     spin_corners=false,       ---@type false | number
-    combo_sound=false,        ---@type boolean
 
     -- Control
     asd=122,                      -- Auto shift delay
@@ -1999,7 +1990,6 @@ function BP:initialize()
     self.fieldRisingSpeed=0
 
     self.pieceCount=0
-    self.combo=0
 
     self.totalCellCount=0
     self.nextQueue={}

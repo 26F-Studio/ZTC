@@ -82,7 +82,8 @@ function comboGenerator.event_afterDrop(P)
         if P.modeData.levelStarted then
             newMap(P)
             P:playSound('discharge')
-            P.combo=0
+            local atkSys=P.modeData.atkSys
+            if atkSys then atkSys.combo=0 end
         end
         P.hand=false
     end
